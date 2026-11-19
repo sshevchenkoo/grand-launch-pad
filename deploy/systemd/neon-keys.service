@@ -1,0 +1,18 @@
+[Unit]
+Description=NEON KEYS launchpad (Next.js)
+After=network-online.target
+[Service]
+User=neonkeys
+WorkingDirectory=/opt/neon-keys/scaffolds/fun-launch
+Environment=INDEXER_DB=/var/lib/neon-keys/indexer.db
+Environment=NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=127.0.0.1
+ExecStart=/usr/bin/node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3000
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/neon-keys /opt/neon-keys/scaffolds/fun-launch/.next
+[Install]
+WantedBy=multi-user.target

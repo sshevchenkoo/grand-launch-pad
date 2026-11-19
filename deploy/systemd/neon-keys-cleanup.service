@@ -1,0 +1,8 @@
+[Unit]
+Description=NEON KEYS: delete uploads for unsigned launches
+[Service]
+Type=oneshot
+User=neonkeys
+WorkingDirectory=/opt/neon-keys/scaffolds/fun-launch
+Environment=UPLOAD_DIR=/var/lib/neon-keys/uploads BASE_URL=http://127.0.0.1:3000
+ExecStart=/usr/bin/node scripts/cleanup-uploads.mjs

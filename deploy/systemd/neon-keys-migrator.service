@@ -1,0 +1,19 @@
+[Unit]
+Description=Grand Launch Pad migration keeper (DBC -> DAMM v2)
+After=network-online.target
+[Service]
+User=neonkeys
+WorkingDirectory=/opt/neon-keys/scaffolds/fun-launch
+EnvironmentFile=/opt/neon-keys/scaffolds/fun-launch/.env.production.local
+Environment=KEEPER_KEYPAIR=/var/lib/neon-keys/keeper.json
+ExecStart=/usr/bin/node --no-warnings scripts/migrator.mjs
+Restart=always
+RestartSec=10
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/neon-keys
+UMask=0077
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,18 @@
+[Unit]
+Description=NEON KEYS trade/holder indexer
+After=network-online.target
+[Service]
+User=neonkeys
+WorkingDirectory=/opt/neon-keys/scaffolds/fun-launch
+EnvironmentFile=/opt/neon-keys/scaffolds/fun-launch/.env.production.local
+Environment=INDEXER_DB=/var/lib/neon-keys/indexer.db
+ExecStart=/usr/bin/node --no-warnings scripts/indexer.mjs
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/neon-keys
+[Install]
+WantedBy=multi-user.target
